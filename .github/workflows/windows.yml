@@ -251,7 +251,7 @@ jobs:
           if-no-files-found: error
 
   publish-alpha:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.before == '9467a3b209a2999071e0dd35e08f3c08a8a2d6e9')
+    if: ${{ !cancelled() && needs.build-for-windows-flutter.result == 'success' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' }}
     needs: build-for-windows-flutter
     runs-on: ubuntu-24.04
     permissions:
