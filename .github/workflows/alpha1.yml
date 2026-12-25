@@ -19,7 +19,4 @@ jobs:
           set -euo pipefail
           sha256sum --check ArkaDesk.exe.sha256
           file ArkaDesk.exe | grep -F 'PE32+ executable' | grep -F 'x86-64'
-          gh release create "v0.1.0-alpha.1" ArkaDesk.exe ArkaDesk.exe.sha256 \
-            --repo "$GITHUB_REPOSITORY" --target "f85ca9f0d0cc21be25d9004399ef0d9eadec444b" --prerelease \
-            --title "ArkaDesk Windows x64 0.1.0-alpha.1" \
-            --notes "Unsigned portable test build based on RustDesk 1.5.5. Source: f85ca9f0d0cc21be25d9004399ef0d9eadec444b (clone with --recurse-submodules). No dedicated server is configured."
+          gh release upload v0.1.0-alpha.1 ArkaDesk.exe ArkaDesk.exe.sha256 --repo "$GITHUB_REPOSITORY"
