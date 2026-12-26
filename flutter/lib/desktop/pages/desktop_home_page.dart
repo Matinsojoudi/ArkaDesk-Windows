@@ -63,7 +63,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       child: Padding(
         padding: EdgeInsets.all(isIncomingOnly ? 0 : 12),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             buildLeftPane(context),
             if (!isIncomingOnly) const SizedBox(width: 12),
@@ -355,6 +355,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           },
                           child: TextFormField(
                             controller: model.serverPasswd,
+                            textDirection: TextDirection.ltr,
                             readOnly: true,
                             decoration: InputDecoration(
                               border: InputBorder.none,

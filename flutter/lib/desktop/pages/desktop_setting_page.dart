@@ -308,11 +308,11 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
   Widget _header(BuildContext context) {
     final settingsText = Text(
       translate('Settings'),
-      textAlign: TextAlign.left,
+      textAlign: TextAlign.start,
       style: const TextStyle(
         color: _accentColor,
         fontSize: _kTitleFontSize,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w600,
       ),
     );
     return Row(
@@ -2727,6 +2727,10 @@ Widget _Card(
         child: SizedBox(
           width: _kCardFixedWidth,
           child: Card(
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             child: Column(
               children: [
                 Row(
@@ -2741,12 +2745,15 @@ Widget _Card(
                     )),
                     ...?title_suffix
                   ],
-                ).marginOnly(left: _kContentHMargin, top: 10, bottom: 10),
-                ...children
-                    .map((e) => e.marginOnly(top: 4, right: _kContentHMargin)),
+                ).paddingSymmetric(horizontal: _kContentHMargin, vertical: 10),
+                ...children.map((child) => Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                          top: 4, end: _kContentHMargin),
+                      child: child,
+                    )),
               ],
             ).marginOnly(bottom: 10),
-          ).marginOnly(left: _kCardLeftMargin, top: 15),
+          ).paddingSymmetric(horizontal: _kCardLeftMargin, vertical: 8),
         ),
       ),
     ],

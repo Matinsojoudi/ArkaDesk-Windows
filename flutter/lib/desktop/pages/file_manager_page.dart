@@ -564,7 +564,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                           width: 50,
                           height: 50,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(8)),
+                            borderRadius: BorderRadius.circular(14),
                             color: MyTheme.accent,
                           ),
                           padding: EdgeInsets.all(8.0),
@@ -584,10 +584,16 @@ class _FileManagerViewState extends State<FileManagerView> {
                                   );
                                 }
                               })),
-                      Text(isLocal
-                              ? translate("Local Computer")
-                              : translate("Remote Computer"))
-                          .marginOnly(left: 8.0)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(start: 12),
+                          child: Text(
+                            translate(isLocal ? 'Local Computer' : 'Remote Computer'),
+                            style: Theme.of(context).textTheme.titleMedium,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      )
                     ],
                   ),
                   preferredSize: Size(double.infinity, 70))
@@ -1797,6 +1803,9 @@ class _FileManagerViewState extends State<FileManagerView> {
         Expanded(
           child: TextField(
             focusNode: _locationNode,
+            textDirection: _locationStatus.value == LocationStatus.pathLocation
+                ? TextDirection.ltr
+                : Directionality.of(context),
             decoration: InputDecoration(
               border: InputBorder.none,
               isDense: true,
