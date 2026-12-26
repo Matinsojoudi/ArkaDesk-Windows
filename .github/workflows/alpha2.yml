@@ -1,0 +1,27 @@
+name: Publish Windows 0.2.0 alpha
+on:
+  workflow_run:
+    workflows: ['ArkaDesk Windows']
+    types: [completed]
+jobs:
+  release:
+    if: format('{0}', github.event.workflow_run.id) == '51924496189' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: ArkaDesk-Windows-x64
+          github-token: ${{ github.token }}
+          run-id: 51924496189
+      - name: Verify and publish Windows portable alpha
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check ArkaDesk.exe.sha256
+          file ArkaDesk.exe | grep -F 'PE32+ executable' | grep -F 'x86-64'
+          gh release upload alpha-0.2.0 ArkaDesk.exe ArkaDesk.exe.sha256 --repo "$GITHUB_REPOSITORY"
+          gh release edit alpha-0.2.0 --draft=false --prerelease --repo "$GITHUB_REPOSITORY"
