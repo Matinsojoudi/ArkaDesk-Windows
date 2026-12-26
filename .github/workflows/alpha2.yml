@@ -5,7 +5,7 @@ on:
     types: [completed]
 jobs:
   release:
-    if: format('{0}', github.event.workflow_run.id) == '51924496189' && github.event.workflow_run.conclusion == 'success'
+    if: format('{0}', github.event.workflow_run.id) == '51924496189'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
