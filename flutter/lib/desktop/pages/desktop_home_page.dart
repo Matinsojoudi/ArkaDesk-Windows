@@ -60,14 +60,18 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     super.build(context);
     final isIncomingOnly = bind.isIncomingOnly();
     return _buildBlock(
+      child: Padding(
+        padding: EdgeInsets.all(isIncomingOnly ? 0 : 12),
         child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        buildLeftPane(context),
-        if (!isIncomingOnly) const VerticalDivider(width: 1),
-        if (!isIncomingOnly) Expanded(child: buildRightPane(context)),
-      ],
-    ));
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            buildLeftPane(context),
+            if (!isIncomingOnly) const SizedBox(width: 12),
+            if (!isIncomingOnly) Expanded(child: buildRightPane(context)),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildBlock({required Widget child}) {
@@ -87,7 +91,18 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         ),
       Align(
         alignment: Alignment.center,
-        child: loadLogo(),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: Column(
+            children: [
+              loadIcon(40),
+              const SizedBox(height: 8),
+              const Text('ArkaDesk',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+              Text(translate('Your Desktop')),
+            ],
+          ),
+        ),
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
@@ -130,7 +145,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       value: gFFI.serverModel,
       child: Container(
         width: isIncomingOnly ? 280.0 : 200.0,
-        color: Theme.of(context).colorScheme.background,
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Theme.of(context).dividerColor),
+        ),
         child: Stack(
           children: [
             Column(
@@ -179,8 +198,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   }
 
   buildRightPane(BuildContext context) {
-    return Container(
-      color: Theme.of(context).scaffoldBackgroundColor,
+    return Material(
+      color: Theme.of(context).cardColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: Theme.of(context).dividerColor),
+      ),
+      clipBehavior: Clip.antiAlias,
       child: ConnectionPage(),
     );
   }
@@ -233,6 +257,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                       },
                       child: TextFormField(
                         controller: model.serverId,
+                        textDirection: TextDirection.ltr,
                         readOnly: true,
                         decoration: InputDecoration(
                           border: InputBorder.none,

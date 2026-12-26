@@ -350,6 +350,17 @@ hideCmWindow({bool isStartup = false}) async {
   }
 }
 
+Locale? _desktopLocale() {
+  if (!isDesktop) return null;
+  final language = bind.mainGetLocalOption(key: kCommConfKeyLang);
+  if (language == 'fa') return const Locale('fa');
+  if (language.isNotEmpty &&
+      WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'fa') {
+    return const Locale('en', 'US');
+  }
+  return null;
+}
+
 void _runApp(
   String title,
   Widget home,
@@ -370,6 +381,7 @@ void _runApp(
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      locale: _desktopLocale(),
       supportedLocales: supportedLocales,
       navigatorObservers: [
         // FirebaseAnalyticsObserver(analytics: analytics),
@@ -511,6 +523,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
+          locale: _desktopLocale(),
           supportedLocales: supportedLocales,
           navigatorObservers: [
             // FirebaseAnalyticsObserver(analytics: analytics),
